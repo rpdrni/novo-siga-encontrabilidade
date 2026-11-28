@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alunos — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+        <a href="/home">Início</a>
+        <a href="/alunos/listar">Alunos</a>
+        <a href="/cursos/listar">Cursos</a>
+        <a href="/disciplinas/listar">Disciplinas</a>
+        <a href="/professores/listar">Professores</a>
+        <a href="/produtos/listar">Produtos</a>
+        <a href="/pedidos/listar">Pedidos</a>
+        <a href="/relatorios/alunos">Relatórios</a>
+        <a href="/logout">Sair</a>
+    </nav>
+</header>
+
+<main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+        <ol>
+            <li><a href="/home">Início</a></li>
+            <li><a href="/alunos/listar">Alunos</a></li>
+            <li aria-current="page">Alunos por curso</li>
+        </ol>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1>Alunos</h1>
+            <p>Lista de estudantes por curso.</p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>
+                    <a
+                            class="sort-link"
+                            th:href="@{/alunos/listar(q=${q}, cursoId=${cursoId}, sort='nomeAluno,' + (${param.sort != null and #strings.contains(param.sort, 'nomeAluno,asc')} ? 'desc' : 'asc'))}"
+                    >Nome</a
+                    >
+                </th>
+                <th>Curso</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="aluno : ${alunos}">
+                <td th:text="${aluno.nomeAluno}"></td>
+                <td th:text="${aluno.nomeCurso}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(alunos)}">
+                <td colspan="3" class="empty-state">
+                    Nenhum aluno encontrado.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

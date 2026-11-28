@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sair — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+</header>
+
+<main id="conteudo" class="auth-wrap">
+    <div class="auth-card">
+        <h1>Sair do sistema</h1>
+        <p class="auth-sub">Tem certeza de que deseja encerrar a sessão?</p>
+
+        <div class="auth-actions">
+            <a class="btn btn-ghost" href="/home"
+               onclick="if (history.length > 1) { history.back(); return false; }">Voltar</a>
+            <form th:action="@{/efetuar-logout}" method="post">
+                <button type="submit" class="btn btn-primary">Sair</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

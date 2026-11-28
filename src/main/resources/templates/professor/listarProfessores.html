@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professores — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+  <header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+      <a href="/home">Início</a>
+      <a href="/alunos/listar">Alunos</a>
+      <a href="/cursos/listar">Cursos</a>
+      <a href="/disciplinas/listar">Disciplinas</a>
+      <a href="/professores/listar">Professores</a>
+      <a href="/produtos/listar">Produtos</a>
+      <a href="/pedidos/listar">Pedidos</a>
+      <a href="/relatorios/alunos">Relatórios</a>
+      <a href="/logout">Sair</a>
+    </nav>
+  </header>
+
+    <main class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <ol>
+            <li><a href="/home">Início</a></li>
+            <li aria-current="page">Professores</li>
+          </ol>
+        </nav>
+
+        <div>
+          <h1>Professores</h1>
+          <p>Corpo docente cadastrado no sistema.</p>
+        </div>
+        <a class="btn btn-primary" href="/professores/criar">+ Novo Professor</a>
+      </div>
+
+      <form class="toolbar" method="get" th:action="@{/professores/listar}" role="search">
+        <label class="sr-only" for="q">Buscar professor</label>
+        <input
+                type="text"
+                id="q"
+                name="q"
+                th:value="${q}"
+                placeholder="Buscar por nome ou CPF..."
+        />
+        <label class="sr-only" for="graduacao">Filtrar por graduação</label>
+        <select id="graduacao" name="graduacao">
+          <option value="">Todas as graduações</option>
+          <option
+                  th:each="grad : ${graduacoes}"
+                  th:value="${grad}"
+                  th:text="${grad}"
+                  th:selected="${graduacao != null and graduacao == grad}"
+          ></option>
+        </select>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a class="btn btn-ghost" th:href="@{/professores/listar}">Limpar</a>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th>
+              <th>
+                <a
+                  class="sort-link"
+                  th:href="@{/professores/listar(q=${q}, graduacao=${graduacao}, sort='nomeProfessor,' + (${param.sort != null and #strings.contains(param.sort, 'nomeProfessor,asc')} ? 'desc' : 'asc'))}"
+                  >Nome</a
+                >
+              </th>
+              <th>
+                <a
+                  class="sort-link"
+                  th:href="@{/professores/listar(q=${q}, graduacao=${graduacao}, sort='cpfProfessor,' + (${param.sort != null and #strings.contains(param.sort, 'cpfProfessor,asc')} ? 'desc' : 'asc'))}"
+                  >CPF</a
+                >
+              </th>
+              <th>RG</th>
+              <th>Telefone</th>
+              <th>Endereço</th>
+              <th>
+                <a
+                  class="sort-link"
+                  th:href="@{/professores/listar(q=${q}, graduacao=${graduacao}, sort='graduacaoProfessor,' + (${param.sort != null and #strings.contains(param.sort, 'graduacaoProfessor,asc')} ? 'desc' : 'asc'))}"
+                  >Graduação</a
+                >
+              </th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="professor : ${professores}">
+              <td>
+                <img
+                        class="avatar"
+                        th:if="${professor.fotoProfessor != null}"
+                        th:src="@{/professores/foto/{id}(id=${professor.idProfessor})}"
+                        th:alt="'Foto de ' + ${professor.nomeProfessor}"
+                />
+                <span
+                        class="avatar-placeholder"
+                        aria-hidden="true"
+                        th:if="${professor.fotoProfessor == null}"
+                        th:text="${#strings.substring(professor.nomeProfessor,0,1)}"
+                ></span>
+              </td>
+              <td th:text="${professor.nomeProfessor}"></td>
+              <td th:text="${professor.cpfProfessor}"></td>
+              <td th:text="${professor.rgProfessor}"></td>
+              <td th:text="${professor.telefoneProfessor}"></td>
+              <td th:text="${professor.enderecoProfessor}"></td>
+              <td th:text="${professor.graduacaoProfessor}"></td>
+              <td>
+                <div class="table-actions">
+                  <a
+                    class="btn btn-ghost btn-sm"
+                    th:href="@{/professores/editar/{id}(id=${professor.idProfessor})}"
+                    >Editar</a
+                  >
+                  <a
+                    class="btn btn-danger btn-sm"
+                    th:href="@{/professores/excluir/{id}(id=${professor.idProfessor})}"
+                    onclick="return confirm('Deseja realmente excluir este professor?')"
+                    >Excluir</a
+                  >
+                </div>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(professores)}">
+              <td colspan="7" class="empty-state">
+                Nenhum professor cadastrado ainda.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

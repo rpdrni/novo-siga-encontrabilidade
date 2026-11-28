@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrinho — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+        <a href="/home">Início</a>
+        <a href="/novosiga">Sobre</a>
+        <a href="/loja">Produtos</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/meus-pedidos">Meus Pedidos</a>
+        <a href="/logout">Sair</a>
+    </nav>
+</header>
+
+<main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+        <ol>
+            <li><a href="/home">Início</a></li>
+            <li><a href="/loja">Produtos</a></li>
+            <li aria-current="page">Carrinho</li>
+        </ol>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1>Carrinho</h1>
+            <p>Revise os itens antes de finalizar o pedido.</p>
+        </div>
+    </div>
+
+    <p class="alert alert-success" role="status" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="alert alert-error" role="alert" th:if="${erro}" th:text="${erro}"></p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(carrinho.itens)}">
+        <table>
+            <caption class="sr-only">Itens do carrinho</caption>
+            <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${carrinho.itens}">
+                <td>
+                    <strong th:text="${item.produto.descricaoProduto}"></strong><br />
+                    <small th:text="${item.produto.marcaProduto + ' · ' + item.produto.modeloProduto}"></small>
+                </td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(item.preco, 1, 'POINT', 2, 'COMMA')}"></td>
+                <td>
+                    <div class="qtd-control">
+                        <form method="post" th:action="@{/carrinho/item/{id}/menos(id=${item.idItem})}">
+                            <button type="submit" class="btn btn-ghost btn-sm" aria-label="Diminuir quantidade">−</button>
+                        </form>
+                        <span class="qtd-valor" th:text="${item.quantidade}"></span>
+                        <form method="post" th:action="@{/carrinho/item/{id}/mais(id=${item.idItem})}">
+                            <button type="submit" class="btn btn-ghost btn-sm" aria-label="Aumentar quantidade">+</button>
+                        </form>
+                    </div>
+                </td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}"></td>
+                <td>
+                    <form method="post" th:action="@{/carrinho/item/{id}/remover(id=${item.idItem})}">
+                        <button type="submit" class="btn btn-danger btn-sm">Remover</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="3"><strong>Total</strong></td>
+                <td colspan="2">
+                    <strong th:text="'R$ ' + ${#numbers.formatDecimal(carrinho.totalPedido, 1, 'POINT', 2, 'COMMA')}"></strong>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <p class="empty-state" th:if="${#lists.isEmpty(carrinho.itens)}">
+        Seu carrinho está vazio. <a href="/loja">Ver produtos</a>
+    </p>
+
+    <div class="form-footer" th:unless="${#lists.isEmpty(carrinho.itens)}">
+        <a class="btn btn-ghost" href="/loja">Continuar comprando</a>
+        <form method="post" th:action="@{/carrinho/finalizar}">
+            <button type="submit" class="btn btn-primary">Finalizar pedido</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produtos da Atlética — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+        <a href="/home">Início</a>
+        <a href="/novosiga">Sobre</a>
+        <a href="/loja">Produtos</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/meus-pedidos">Meus Pedidos</a>
+        <a href="/logout">Sair</a>
+    </nav>
+</header>
+
+<main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+        <ol>
+            <li><a href="/home">Início</a></li>
+            <li aria-current="page">Produtos</li>
+        </ol>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1>Produtos da Atlética</h1>
+            <p>Escolha os produtos e adicione ao carrinho.</p>
+        </div>
+        <a class="btn btn-outline" href="/carrinho">Ver carrinho</a>
+    </div>
+
+    <p class="alert alert-success" role="status" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="alert alert-error" role="alert" th:if="${erro}" th:text="${erro}"></p>
+
+    <form class="toolbar" method="get" th:action="@{/loja}" role="search">
+        <label class="sr-only" for="q">Buscar produto</label>
+        <input type="text" id="q" name="q" th:value="${q}" list="sugestoes"
+               autocomplete="off" placeholder="Buscar por descrição ou modelo..." />
+        <datalist id="sugestoes">
+            <option th:each="s : ${sugestoes}" th:value="${s}"></option>
+        </datalist>
+
+        <label class="sr-only" for="marca">Filtrar por marca</label>
+        <select id="marca" name="marca">
+            <option value="">Todas as marcas</option>
+            <option th:each="m : ${marcas}" th:value="${m}" th:text="${m}"
+                    th:selected="${marca != null and marca == m}"></option>
+        </select>
+
+        <label class="sr-only" for="sort">Ordenar por</label>
+        <select id="sort" name="sort">
+            <option value="descricaoProduto,asc"
+                    th:selected="${param.sort == null or param.sort[0] == 'descricaoProduto,asc'}">Nome (A–Z)</option>
+            <option value="valorProduto,asc"
+                    th:selected="${param.sort != null and param.sort[0] == 'valorProduto,asc'}">Menor preço</option>
+            <option value="valorProduto,desc"
+                    th:selected="${param.sort != null and param.sort[0] == 'valorProduto,desc'}">Maior preço</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a class="btn btn-ghost" th:href="@{/loja}">Limpar</a>
+    </form>
+
+    <section class="card-grid" aria-label="Lista de produtos">
+        <article class="card produto-card" th:each="produto : ${produtos}">
+            <img class="produto-foto" th:if="${produto.fotoProduto != null}"
+                 th:src="@{/produtos/foto/{id}(id=${produto.idProduto})}"
+                 th:alt="${produto.descricaoProduto}" />
+            <div class="produto-foto-vazia" th:if="${produto.fotoProduto == null}" aria-hidden="true"
+                 th:text="${#strings.substring(produto.descricaoProduto,0,1)}"></div>
+
+            <h2 th:text="${produto.descricaoProduto}"></h2>
+            <p class="produto-meta" th:text="${produto.marcaProduto + ' · ' + produto.modeloProduto}"></p>
+            <p class="produto-preco"
+               th:text="'R$ ' + ${#numbers.formatDecimal(produto.valorProduto, 1, 'POINT', 2, 'COMMA')}"></p>
+
+            <form method="post" th:action="@{/carrinho/adicionar/{id}(id=${produto.idProduto})}">
+                <input type="hidden" name="q" th:value="${q}" />
+                <input type="hidden" name="marca" th:value="${marca}" />
+                <input type="hidden" name="sort" th:value="${param.sort != null} ? ${param.sort[0]} : ''" />
+                <button type="submit" class="btn btn-primary">Adicionar ao carrinho</button>
+            </form>
+        </article>
+    </section>
+
+    <p class="empty-state" th:if="${#lists.isEmpty(produtos)}">
+        Nenhum produto encontrado. <a th:href="@{/loja}">Limpar busca</a>
+    </p>
+</main>
+</body>
+</html>

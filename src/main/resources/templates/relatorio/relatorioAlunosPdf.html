@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Alunos — NOVO SIGA</title>
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #222; }
+        h1 { font-size: 20px; margin-bottom: 2px; }
+        p.sub { margin-top: 0; color: #666; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+<h1>Relatório</h1>
+<p class="sub">Relatório de Alunos</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>CPF</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="aluno : ${alunos}">
+        <td th:text="${aluno.nomeAluno}"></td>
+        <td th:text="${aluno.telefoneAluno}"></td>
+        <td th:text="${aluno.cpfAluno}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

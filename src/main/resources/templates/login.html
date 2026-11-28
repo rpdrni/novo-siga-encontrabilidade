@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a href="/novosiga">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+        <a href="/novosiga">Sobre</a>
+        <a href="/login">Entrar</a>
+        <a href="/usuarios/criar">Cadastre-se</a>
+    </nav>
+</header>
+
+<main id="conteudo" class="auth-wrap">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+        <ol>
+            <li><a href="/novosiga">Início</a></li>
+            <li aria-current="page">Entrar</li>
+        </ol>
+    </nav>
+
+    <div class="auth-card">
+        <h1>Entrar</h1>
+        <p class="auth-sub">Acesse sua conta para continuar.</p>
+
+        <p class="alert alert-error" role="alert" th:if="${param.error}">Nome de usuário ou senha inválidos.</p>
+        <p class="alert alert-success" role="status" th:if="${param.cadastrado}">Cadastro realizado! Faça login para continuar.</p>
+
+        <form th:action="@{/login}" method="post">
+            <div class="auth-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required />
+                </div>
+            </div>
+            <div class="auth-actions">
+                <button type="submit" class="btn btn-primary">Entrar</button>
+            </div>
+        </form>
+
+        <p class="auth-links">Ainda não tem conta? <a href="/usuarios/criar">Cadastre-se</a></p>
+    </div>
+</main>
+</body>
+</html>

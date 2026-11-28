@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus Pedidos — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+        <a href="/home">Início</a>
+        <a href="/novosiga">Sobre</a>
+        <a href="/loja">Produtos</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/meus-pedidos">Meus Pedidos</a>
+        <a href="/logout">Sair</a>
+    </nav>
+</header>
+
+<main class="container">
+    <nav class="breadcrumb" aria-label="Você está aqui">
+        <ol>
+            <li><a href="/home">Início</a></li>
+            <li aria-current="page">Meus Pedidos</li>
+        </ol>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1>Meus Pedidos</h1>
+            <p>Pedidos feitos, confirmados e cancelados.</p>
+        </div>
+    </div>
+
+    <p class="alert alert-success" role="status" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="alert alert-error" role="alert" th:if="${erro}" th:text="${erro}"></p>
+
+    <section class="card pedido-card" th:each="pedido : ${pedidos}">
+        <div class="pedido-topo">
+            <h2>Pedido nº <span th:text="${pedido.idPedido}"></span></h2>
+            <span class="badge"
+                  th:classappend="'badge-' + ${#strings.toLowerCase(pedido.status.name())}"
+                  th:text="${pedido.status.descricao}"></span>
+        </div>
+
+        <p class="produto-meta">
+            Data: <span th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}"></span> ·
+            Total: <strong th:text="'R$ ' + ${#numbers.formatDecimal(pedido.totalPedido, 1, 'POINT', 2, 'COMMA')}"></strong>
+        </p>
+
+        <ul class="info-list">
+            <li th:each="item : ${pedido.itens}"
+                th:text="${item.quantidade + ' × ' + item.produto.descricaoProduto}"></li>
+        </ul>
+
+        <form method="post" th:if="${pedido.status.name() == 'PENDENTE'}"
+              th:action="@{/meus-pedidos/cancelar/{id}(id=${pedido.idPedido})}"
+              onsubmit="return confirm('Deseja cancelar este pedido?');">
+            <button type="submit" class="btn btn-danger btn-sm">Cancelar pedido</button>
+        </form>
+    </section>
+
+    <p class="empty-state" th:if="${#lists.isEmpty(pedidos)}">
+        Você ainda não fez nenhum pedido. <a href="/loja">Ver produtos</a>
+    </p>
+</main>
+</body>
+</html>

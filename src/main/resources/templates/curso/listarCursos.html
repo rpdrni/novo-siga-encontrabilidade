@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cursos — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+  <header class="navbar">
+    <div class="brand"><a href="/home">NOVO SIGA</a></div>
+    <nav aria-label="Menu principal">
+      <a href="/home">Início</a>
+      <a href="/alunos/listar">Alunos</a>
+      <a href="/cursos/listar">Cursos</a>
+      <a href="/disciplinas/listar">Disciplinas</a>
+      <a href="/professores/listar">Professores</a>
+      <a href="/produtos/listar">Produtos</a>
+      <a href="/pedidos/listar">Pedidos</a>
+      <a href="/relatorios/alunos">Relatórios</a>
+      <a href="/logout">Sair</a>
+    </nav>
+  </header>
+
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Você está aqui">
+        <ol>
+          <li><a href="/home">Início</a></li>
+          <li aria-current="page">Cursos</li>
+        </ol>
+      </nav>
+
+      <div class="page-header">
+        <div>
+          <h1>Cursos</h1>
+          <p>Cursos oferecidos pela instituição.</p>
+        </div>
+        <a class="btn btn-primary" href="/cursos/criar">+ Novo Curso</a>
+      </div>
+
+      <form class="toolbar" method="get" th:action="@{/cursos/listar}" role="search">
+        <label class="sr-only" for="q">Buscar curso</label>
+        <input
+                type="text"
+                id="q"
+                name="q"
+                th:value="${q}"
+                placeholder="Buscar por nome ou descrição..."
+        />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a class="btn btn-ghost" th:href="@{/cursos/listar}">Limpar</a>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                <a
+                  class="sort-link"
+                  th:href="@{/cursos/listar(q=${q}, sort='nomeCurso,' + (${param.sort != null and #strings.contains(param.sort, 'nomeCurso,asc')} ? 'desc' : 'asc'))}"
+                  >Nome</a
+                >
+              </th>
+              <th>
+                <a
+                  class="sort-link"
+                  th:href="@{/cursos/listar(q=${q}, sort='descricaoCurso,' + (${param.sort != null and #strings.contains(param.sort, 'descricaoCurso,asc')} ? 'desc' : 'asc'))}"
+                  >Descrição</a
+                >
+              </th>
+              <th>Carga Horária</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="curso : ${cursos}">
+              <td th:text="${curso.nomeCurso}"></td>
+              <td th:text="${curso.descricaoCurso}"></td>
+              <td th:text="${curso.cargaHorariaCurso}"></td>
+              <td>
+                <div class="table-actions">
+                  <a
+                    class="btn btn-ghost btn-sm"
+                    th:href="@{/cursos/editar/{id}(id=${curso.idCurso})}"
+                    >Editar</a
+                  >
+                  <a
+                    class="btn btn-danger btn-sm"
+                    th:href="@{/cursos/excluir/{id}(id=${curso.idCurso})}"
+                    onclick="
+                      return confirm('Deseja realmente excluir este curso?');
+                    "
+                    >Excluir</a
+                  >
+                </div>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(cursos)}">
+              <td colspan="4" class="empty-state">
+                Nenhum curso cadastrado ainda.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

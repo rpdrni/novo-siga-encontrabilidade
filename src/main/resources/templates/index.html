@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fatec Jales — Faculdade de Tecnologia Professor José Camargo: cursos, vestibular e contato." />
+    <title>Fatec Jales — NOVO SIGA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<header class="navbar">
+    <div class="brand"><a th:href="${logado} ? @{/home} : @{/novosiga}">NOVO SIGA</a></div>
+
+    <nav aria-label="Menu principal" th:if="${!logado}">
+        <a href="/novosiga">Sobre</a>
+        <a href="/login">Entrar</a>
+        <a href="/usuarios/criar">Cadastre-se</a>
+    </nav>
+
+    <nav aria-label="Menu principal" th:if="${logado and !admin}">
+        <a href="/home">Início</a>
+        <a href="/novosiga">Sobre</a>
+        <a href="/loja">Produtos</a>
+        <a href="/carrinho">Carrinho</a>
+        <a href="/meus-pedidos">Meus Pedidos</a>
+        <a href="/logout">Sair</a>
+    </nav>
+
+    <nav aria-label="Menu principal" th:if="${admin}">
+        <a href="/home">Início</a>
+        <a href="/alunos/listar">Alunos</a>
+        <a href="/cursos/listar">Cursos</a>
+        <a href="/disciplinas/listar">Disciplinas</a>
+        <a href="/professores/listar">Professores</a>
+        <a href="/produtos/listar">Produtos</a>
+        <a href="/pedidos/listar">Pedidos</a>
+        <a href="/relatorios/alunos">Relatórios</a>
+        <a href="/logout">Sair</a>
+    </nav>
+</header>
+
+<main id="conteudo">
+
+    <section class="sobre-hero" aria-labelledby="titulo-fatec">
+        <div class="wrap">
+            <p class="eyebrow">Centro Paula Souza · Jales/SP</p>
+            <h1 id="titulo-fatec">Fatec Jales</h1>
+            <p class="lead">
+                Faculdade de Tecnologia Professor José Camargo: ensino superior público e gratuito,
+                com cursos em tecnologia da informação, agronegócio e gestão.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-light" href="#cursos">Conheça os cursos</a>
+                <a class="btn btn-line" href="https://vestibular.fatec.sp.gov.br" target="_blank" rel="noopener">
+                    Vestibular Fatec
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="destaques" aria-label="Destaques">
+        <div class="wrap">
+            <ul>
+                <li><strong>Público e gratuito</strong><span>Rede de Faculdades de Tecnologia do Centro Paula Souza.</span></li>
+                <li><strong>7 opções de curso</strong><span>Tecnologia, agro e gestão, em diferentes modalidades.</span></li>
+                <li><strong>Presencial e a distância</strong><span>Inclui turmas noturnas e curso na modalidade EAD.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="bloco" id="cursos" aria-labelledby="titulo-cursos">
+        <div class="wrap">
+            <h2 class="titulo" id="titulo-cursos">Cursos de graduação</h2>
+            <p class="subtitulo">
+                Escolha um curso para ver o resumo, as áreas de atuação e o link da página oficial.
+            </p>
+
+            <ul class="atalhos" aria-label="Atalhos para os cursos">
+                <li><a href="#ads">ADS</a></li>
+                <li><a href="#ads-ams">ADS - AMS</a></li>
+                <li><a href="#si">Sistemas para Internet</a></li>
+                <li><a href="#agro">Agronegócio</a></li>
+                <li><a href="#eng-agro">Engenharia Agronômica</a></li>
+                <li><a href="#gestao">Gestão Empresarial</a></li>
+                <li><a href="#gestao-ead">Gestão Empresarial - EAD</a></li>
+            </ul>
+
+            <!-- ADS -->
+            <article class="curso" id="ads" aria-labelledby="h-ads">
+                <div class="curso-lateral">
+                    <span class="curso-area">Tecnologia da Informação</span>
+                    <h3 id="h-ads">Análise e Desenvolvimento de Sistemas</h3>
+                    <div class="curso-chips"><span>Tecnólogo</span><span>ADS</span></div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Forma profissionais que analisam, projetam, implementam e coordenam infraestruturas de
+                        tecnologia da informação, com ênfase em engenharia de software, qualidade e segurança.
+                    </p>
+                    <h4>Onde atuar</h4>
+                    <ul>
+                        <li>Empresas de consultoria e de desenvolvimento de sistemas</li>
+                        <li>Indústria, comércio, serviços, instituições financeiras e órgãos públicos</li>
+                        <li>Empreendedorismo em informática</li>
+                    </ul>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Jorge Luis Gregório</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/analise-e-desenvolvimento-de-sistemas-ads"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="curso" id="ads-ams" aria-labelledby="h-ads-ams">
+                <div class="curso-lateral">
+                    <span class="curso-area">Tecnologia da Informação</span>
+                    <h3 id="h-ads-ams">Análise e Desenvolvimento de Sistemas - AMS</h3>
+                    <div class="curso-chips"><span>Tecnólogo</span><span>ADS - AMS</span></div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Curso de Tecnologia em Análise e Desenvolvimento de Sistemas na turma AMS, com projeto
+                        pedagógico próprio e projetos integradores ao longo da graduação.
+                    </p>
+                    <h4>No site oficial</h4>
+                    <ul>
+                        <li>Projeto Pedagógico do Curso e matriz curricular</li>
+                        <li>Manual de Projetos Integradores</li>
+                        <li>Horário de aulas e corpo docente</li>
+                    </ul>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Alexandre Aparecido Bernardes</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/analise-e-desenvolvimento-de-sistemas-ads-2"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="curso" id="si" aria-labelledby="h-si">
+                <div class="curso-lateral">
+                    <span class="curso-area">Tecnologia da Informação</span>
+                    <h3 id="h-si">Sistemas para Internet</h3>
+                    <div class="curso-chips"><span>Tecnólogo</span></div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Formação voltada ao desenvolvimento de aplicações e serviços para a web, do projeto à
+                        publicação, para atender empresas e organizações presentes na internet.
+                    </p>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Marcelo Tadeu Boer</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/sistemas-para-internet"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="curso" id="agro" aria-labelledby="h-agro">
+                <div class="curso-lateral agro">
+                    <span class="curso-area">Agro</span>
+                    <h3 id="h-agro">Agronegócio</h3>
+                    <div class="curso-chips"><span>Tecnólogo</span></div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Prepara profissionais para atuar na gestão e na comercialização ao longo da cadeia do
+                        agronegócio. O curso mantém a Revista de Agronegócio, publicada semestralmente, e o
+                        Núcleo de Estudos e Pesquisas em Comercialização Agrícola.
+                    </p>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Adriana de Souza Colombo</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/agronegocio"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="curso" id="eng-agro" aria-labelledby="h-eng-agro">
+                <div class="curso-lateral agro">
+                    <span class="curso-area">Agro · Novo curso</span>
+                    <h3 id="h-eng-agro">Engenharia Agronômica</h3>
+                    <div class="curso-chips">
+                        <span>Bacharelado</span><span>Presencial</span><span>Noturno</span><span>5 anos</span>
+                    </div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Forma profissionais para planejar, desenvolver e gerenciar sistemas de produção
+                        agropecuária, unindo conhecimento científico, tecnológico, econômico e ambiental, com foco
+                        em inovação, produtividade e sustentabilidade.
+                    </p>
+                    <h4>Onde atuar</h4>
+                    <ul>
+                        <li>Produção agrícola e pecuária, manejo do solo e da água, irrigação</li>
+                        <li>Gestão de propriedades rurais e agroindústrias</li>
+                        <li>Consultoria, assistência técnica, pesquisa e extensão rural</li>
+                    </ul>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Adriana de Souza Colombo</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/engenharia-agronomica"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="curso" id="gestao" aria-labelledby="h-gestao">
+                <div class="curso-lateral gestao">
+                    <span class="curso-area">Gestão e Negócios</span>
+                    <h3 id="h-gestao">Gestão Empresarial</h3>
+                    <div class="curso-chips"><span>Tecnólogo</span></div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Formação em administração e gestão de negócios para atuar no planejamento e na tomada de
+                        decisão de empresas e organizações de diferentes portes.
+                    </p>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Edy Carlos Santos de Lima</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/gestao-empresarial"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="curso" id="gestao-ead" aria-labelledby="h-gestao-ead">
+                <div class="curso-lateral gestao">
+                    <span class="curso-area">Gestão e Negócios</span>
+                    <h3 id="h-gestao-ead">Gestão Empresarial - EAD</h3>
+                    <div class="curso-chips"><span>Tecnólogo</span><span>A distância</span></div>
+                </div>
+                <div class="curso-corpo">
+                    <p>
+                        Curso de Gestão Empresarial oferecido na modalidade a distância (EAD), para quem precisa de
+                        mais flexibilidade de horários e local de estudo.
+                    </p>
+                    <div class="curso-rodape">
+                        <span>Coordenação: Glaucia Alvarez Tonin</span>
+                        <a class="mais" href="https://fatecjales.edu.br/graduacao/gestao-empresarial-ead"
+                           target="_blank" rel="noopener">Página do curso ↗</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="bloco" id="ingresso" aria-labelledby="titulo-ingresso">
+        <div class="wrap">
+            <h2 class="titulo" id="titulo-ingresso">Ingresso e serviços</h2>
+            <p class="subtitulo">Informações úteis para quem quer estudar ou acompanhar a vida acadêmica.</p>
+
+            <div class="ingresso">
+                <article class="card">
+                    <h3>Como ingressar</h3>
+                    <p>O ingresso é pelo Vestibular das Fatecs, com inscrições e calendário no site oficial.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://vestibular.fatec.sp.gov.br" target="_blank" rel="noopener">Vestibular</a>
+                        <a class="btn btn-outline" href="https://fatecjales.edu.br/formulario-de-interesse" target="_blank" rel="noopener">Formulário de interesse</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Calendário acadêmico</h3>
+                    <p>Datas de início e fim de semestre, feriados e prazos do ano letivo de 2026.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-outline" href="https://fatecjales.edu.br/images/media/principal/calendario-academico-2026-v2.pdf" target="_blank" rel="noopener">Abrir calendário (PDF)</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Eventos e notícias</h3>
+                    <p>Acompanhe o SITEF, simpósio de tecnologia da Fatec, e as novidades da faculdade.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-outline" href="http://eventos.fatecjales.edu.br" target="_blank" rel="noopener">Eventos</a>
+                        <a class="btn btn-ghost" href="https://fatecjales.edu.br/publicacoes/noticias" target="_blank" rel="noopener">Notícias</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="faixa-cta" th:if="${!logado}">
+                <div>
+                    <h2>Loja da Atlética</h2>
+                    <p>Crie sua conta para ver os produtos da atlética e fazer seu pedido.</p>
+                </div>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="/usuarios/criar">Cadastre-se</a>
+                    <a class="btn btn-ghost" href="/login">Entrar</a>
+                </div>
+            </div>
+            <div class="faixa-cta" th:if="${logado and !admin}">
+                <div>
+                    <h2>Loja da Atlética</h2>
+                    <p>Veja os produtos disponíveis e monte o seu pedido.</p>
+                </div>
+                <a class="btn btn-primary" href="/loja">Ver produtos</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bloco contato" id="contato" aria-labelledby="titulo-contato">
+        <div class="wrap">
+            <h2 class="titulo" id="titulo-contato">Contato</h2>
+            <p class="subtitulo">Fale com a secretaria e a diretoria da Fatec Jales.</p>
+
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Endereço</h3>
+                    <p>Rua Vicente Leporace, 2630<br />Jardim Trianon<br />CEP 15703-116 — Jales/SP</p>
+                </article>
+                <article class="card">
+                    <h3>Telefones</h3>
+                    <dl>
+                        <div><dt>Telefone</dt><dd><a href="tel:+551736243800">(17) 3624-3800</a></dd></div>
+                        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5517996762867" target="_blank" rel="noopener">(17) 99676-2867</a></dd></div>
+                    </dl>
+                </article>
+                <article class="card">
+                    <h3>Online</h3>
+                    <dl>
+                        <div><dt>E-mail</dt><dd><a href="mailto:fatecjales@fatecjales.edu.br">fatecjales@fatecjales.edu.br</a></dd></div>
+                        <div><dt>Site oficial</dt><dd><a href="https://fatecjales.edu.br" target="_blank" rel="noopener">fatecjales.edu.br</a></dd></div>
+                        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/fatecjales/" target="_blank" rel="noopener">@fatecjales</a></dd></div>
+                    </dl>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <div class="wrap">
+        <p>
+            NOVO SIGA — projeto acadêmico. Informações públicas obtidas no site oficial
+            <a href="https://fatecjales.edu.br" target="_blank" rel="noopener">fatecjales.edu.br</a>.
+        </p>
+    </div>
+</footer>
+</body>
+</html>
